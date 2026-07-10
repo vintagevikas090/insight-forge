@@ -16,9 +16,6 @@ class AnalystService:
         if not data.empty:
             try:
                 chart = generate_chart(data)
-                # print("\nCHART:")
-                # print(type(chart))
-
             except Exception:
                 pass
             

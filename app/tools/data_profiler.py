@@ -11,11 +11,6 @@ def get_dataset_summary(df: pd.DataFrame):
         "duplicates": int(df.duplicated().sum())
     }
 
-
-def get_sample_data(df: pd.DataFrame, n=5):
-    return df.head(n).to_dict(orient="records")
-
-
 def profile_dataset(df):
     return {
         "summary": get_dataset_summary(df),

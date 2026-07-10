@@ -12,9 +12,10 @@ async def analyze(
     question: str = Form(...)
 ):
     try:
-        content = await file.read()
+        content = await file.read() ## bytes object
 
         if file.filename.endswith(".csv"):
+            ## BytesIO(content) -> file like object in RAM
             df = pd.read_csv(BytesIO(content))
 
         elif file.filename.endswith((".xlsx", ".xls")):
@@ -27,7 +28,7 @@ async def analyze(
 
         return {
             "data": response["data"],
-            "chart_config": response["chart_config"],
+            "chart_config": response["chart"],
             "insight": response["insight"]
         }
 
